@@ -74,3 +74,33 @@ The findings should not be generalized to clinical populations or interpreted as
 - Pandas
 - Matplotlib
 - Google Colab
+## Temporal Analysis and Alpha Power Variability
+
+To investigate temporal variability in alpha-band power, continuous EEG recordings were divided into fixed-length epochs of 2 seconds, resulting in 30 epochs per condition (Eyes Open and Eyes Closed).
+
+Alpha power was estimated separately for each epoch and EEG channel using Welch's method. Channel-wise mean, standard deviation (SD), and coefficient of variation (CV) were then calculated across the 30 epochs.
+
+### Variability Measures
+
+- **Mean Alpha Power:** Average alpha-band power across epochs for each channel.
+- **Standard Deviation (SD):** Absolute variability of alpha power across epochs.
+- **Coefficient of Variation (CV):** Relative variability, calculated as SD divided by mean alpha power and multiplied by 100.
+
+### Main Findings
+
+- SD was higher in the Eyes Closed condition across all 64 channels.
+- The largest absolute SD difference was observed at O1, with greater differences generally visible over posterior scalp regions.
+- CV differences showed a different spatial pattern: higher relative variability in fronto-central regions during Eyes Closed, while posterior regions showed higher relative variability during Eyes Open.
+
+### Visualizations
+
+- `alpha_sd_difference.png`: Topographic distribution of the difference in alpha-power SD (Eyes Closed − Eyes Open).
+- `alpha_cv_difference.png`: Topographic distribution of the difference in alpha-power CV (Eyes Closed − Eyes Open).
+
+### Methodological Considerations and Limitations
+
+The two conditions were recorded in separate EEG runs from a single participant. Therefore, corresponding epoch indices should not be interpreted as temporally paired observations. The analysis is descriptive and exploratory and does not support population-level statistical inference or causal conclusions.
+
+CV should also be interpreted alongside mean and SD because small mean values can inflate the coefficient of variation.
+
+These findings describe within-recording variability in this dataset and should not be interpreted as direct evidence of clinical hyperarousal or insomnia-related mechanisms.
